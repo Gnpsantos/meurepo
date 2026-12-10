@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Gasto } from './types'
-import { centavosParaTexto, filtrarPorMes, formatarBRL, mesesDisponiveis, parseValor, totaisPorCategoria } from './utils'
+import { centavosParaTexto, filtrarPorMes, formatarBRL, mesesDisponiveis, parseValor, somarMeses, totaisPorCategoria } from './utils'
 
 const g = (id: string, data: string, categoriaId: string, valorCentavos: number): Gasto => ({
   id, data, categoriaId, valorCentavos, descricao: '',
@@ -52,5 +52,13 @@ describe('totaisPorCategoria', () => {
 describe('mesesDisponiveis', () => {
   it('inclui o mês atual e ordena do mais recente', () => {
     expect(mesesDisponiveis(gastos, '2027-01')).toEqual(['2027-01', '2026-12', '2026-11'])
+  })
+})
+
+describe('somarMeses', () => {
+  it('avança e volta virando o ano', () => {
+    expect(somarMeses('2026-12', 1)).toBe('2027-01')
+    expect(somarMeses('2026-01', -1)).toBe('2025-12')
+    expect(somarMeses('2026-05', 0)).toBe('2026-05')
   })
 })

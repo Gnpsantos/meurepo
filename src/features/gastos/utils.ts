@@ -66,3 +66,10 @@ export function mesesDisponiveis(gastos: Gasto[], atual = mesAtual()): string[] 
   set.add(atual)
   return [...set].sort().reverse()
 }
+
+/** Soma (ou subtrai) meses: somarMeses("2026-12", 1) -> "2027-01". */
+export function somarMeses(mes: string, n: number): string {
+  const [a, m] = mes.split('-').map(Number)
+  const d = new Date(a, m - 1 + n, 1)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+}

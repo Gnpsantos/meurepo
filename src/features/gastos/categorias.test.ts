@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { adicionarCategoria, nomeDaCategoria, removerCategoria, renomearCategoria, validarNome } from './categorias'
+import { adicionarCategoria, COR_OUTROS, corDaCategoria, CORES_CATEGORIA, nomeDaCategoria, removerCategoria, renomearCategoria, validarNome } from './categorias'
 import { CATEGORIAS_PADRAO, type Gasto } from './types'
 
 const padrao = [...CATEGORIAS_PADRAO]
@@ -42,5 +42,18 @@ describe('operações de categoria', () => {
     const r = removerCategoria(padrao, gastos, 'outros')
     expect(r.categorias).toBe(padrao)
     expect(r.gastos).toBe(gastos)
+  })
+})
+
+describe('corDaCategoria', () => {
+  it('dá cores diferentes às primeiras categorias e cinza a "Outros"', () => {
+    expect(corDaCategoria(padrao, 'alimentacao')).toBe(CORES_CATEGORIA[0])
+    expect(corDaCategoria(padrao, 'transporte')).toBe(CORES_CATEGORIA[1])
+    expect(corDaCategoria(padrao, 'outros')).toBe(COR_OUTROS)
+    expect(corDaCategoria(padrao, 'nao-existe')).toBe(COR_OUTROS)
+  })
+  it('repete as cores quando há mais categorias que cores', () => {
+    const muitas = Array.from({ length: 10 }, (_, i) => ({ id: `c${i}`, nome: `C${i}` }))
+    expect(corDaCategoria(muitas, 'c8')).toBe(CORES_CATEGORIA[0])
   })
 })

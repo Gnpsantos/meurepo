@@ -38,3 +38,13 @@ export function removerCategoria(
 export function nomeDaCategoria(categorias: Categoria[], id: string): string {
   return categorias.find((c) => c.id === id)?.nome ?? 'Outros'
 }
+
+/** Cores das categorias, na ordem em que aparecem. "Outros" é sempre cinza. */
+export const CORES_CATEGORIA = ['#6366f1', '#f59e0b', '#10b981', '#ef4444', '#ec4899', '#06b6d4', '#8b5cf6', '#84cc16']
+export const COR_OUTROS = '#94a3b8'
+
+export function corDaCategoria(categorias: Categoria[], id: string): string {
+  if (id === CATEGORIA_OUTROS) return COR_OUTROS
+  const i = categorias.filter((c) => c.id !== CATEGORIA_OUTROS).findIndex((c) => c.id === id)
+  return i < 0 ? COR_OUTROS : CORES_CATEGORIA[i % CORES_CATEGORIA.length]
+}

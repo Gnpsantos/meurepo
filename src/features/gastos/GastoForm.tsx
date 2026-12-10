@@ -35,11 +35,14 @@ export function GastoForm({ categorias, editando, onSalvar, onCancelar }: Props)
   }
 
   return (
-    <form className={`gasto-form${editando ? ' editando' : ''}`} onSubmit={enviar} noValidate>
+    <form id="gasto-form" className={`cartao gasto-form${editando ? ' editando' : ''}`} onSubmit={enviar} noValidate>
       <h2>{editando ? 'Editar gasto' : 'Novo gasto'}</h2>
-      <label>
-        Valor (R$)
-        <input inputMode="decimal" placeholder="0,00" value={valor} onChange={(e) => setValor(e.target.value)} />
+      <label className="campo-valor">
+        Valor
+        <span className="com-prefixo">
+          <span aria-hidden>R$</span>
+          <input id="campo-valor" inputMode="decimal" placeholder="0,00" value={valor} onChange={(e) => setValor(e.target.value)} />
+        </span>
       </label>
       <label>
         Data
@@ -65,7 +68,7 @@ export function GastoForm({ categorias, editando, onSalvar, onCancelar }: Props)
         </p>
       )}
       <div className="acoes">
-        <button type="submit">{editando ? 'Salvar alterações' : 'Adicionar'}</button>
+        <button type="submit" className="primario">{editando ? 'Salvar alterações' : 'Adicionar'}</button>
         {editando && onCancelar && (
           <button type="button" className="secundario" onClick={onCancelar}>
             Cancelar
