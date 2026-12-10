@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
-import { LIMITE_NOME, validarNome } from './categorias'
+import { IconeEditar, IconeLixeira } from './Icones'
+import { corDaCategoria, LIMITE_NOME, validarNome } from './categorias'
 import { CATEGORIA_OUTROS, type Categoria, type Gasto } from './types'
 
 interface Props {
@@ -56,7 +57,7 @@ function ItemCategoria({
             autoFocus
             onChange={(e) => setNome(e.target.value)}
           />
-          <button type="submit">Salvar</button>
+          <button type="submit" className="primario">Salvar</button>
           <button
             type="button"
             className="secundario"
@@ -79,17 +80,18 @@ function ItemCategoria({
 
   return (
     <li>
-      <span>
+      <span className="nome-categoria">
+        <span className="ponto" style={{ background: corDaCategoria(categorias, categoria.id) }} aria-hidden />
         {categoria.nome}
         {emUso > 0 && <small> · {emUso} gasto(s)</small>}
       </span>
       <span className="acoes-linha">
-        <button type="button" className="link" onClick={() => setEditando(true)} aria-label={`Renomear ${categoria.nome}`}>
-          Renomear
+        <button type="button" className="icone" onClick={() => setEditando(true)} aria-label={`Renomear ${categoria.nome}`} title="Renomear">
+          <IconeEditar />
         </button>
         {!protegida && (
-          <button type="button" className="link remover" onClick={remover} aria-label={`Remover categoria ${categoria.nome}`}>
-            Remover
+          <button type="button" className="icone perigo" onClick={remover} aria-label={`Remover categoria ${categoria.nome}`} title="Remover">
+            <IconeLixeira />
           </button>
         )}
       </span>
@@ -114,10 +116,10 @@ export function CategoriasPanel({ categorias, gastos, onCriar, onRenomear, onRem
   }
 
   return (
-    <section className="categorias" aria-label="Categorias">
+    <section className="cartao categorias" aria-label="Categorias">
       <details>
         <summary>
-          <h2>Categorias</h2>
+          <h2>Gerenciar categorias</h2>
         </summary>
         <ul>
           {categorias.map((c) => (
@@ -136,7 +138,7 @@ export function CategoriasPanel({ categorias, gastos, onCriar, onRenomear, onRem
             Nova categoria
             <input placeholder="Ex.: Pets" value={nome} maxLength={LIMITE_NOME} onChange={(e) => setNome(e.target.value)} />
           </label>
-          <button type="submit">Criar</button>
+          <button type="submit" className="primario">Criar</button>
           {erro && (
             <p className="erro" role="alert">
               {erro}
