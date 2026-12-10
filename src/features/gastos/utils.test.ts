@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import type { Gasto } from './types'
-import { filtrarPorMes, formatarBRL, mesesDisponiveis, parseValor, totaisPorCategoria } from './utils'
+import { centavosParaTexto, filtrarPorMes, formatarBRL, mesesDisponiveis, parseValor, totaisPorCategoria } from './utils'
 
-const g = (id: string, data: string, categoria: Gasto['categoria'], valorCentavos: number): Gasto => ({
-  id, data, categoria, valorCentavos, descricao: '',
+const g = (id: string, data: string, categoriaId: string, valorCentavos: number): Gasto => ({
+  id, data, categoriaId, valorCentavos, descricao: '',
 })
 
 describe('parseValor', () => {
@@ -19,11 +19,19 @@ describe('formatarBRL', () => {
 })
 
 const gastos = [
-  g('1', '2026-12-01', 'Alimentação', 1000),
-  g('2', '2026-12-15', 'Transporte', 500),
-  g('3', '2026-12-10', 'Alimentação', 2500),
-  g('4', '2026-11-30', 'Lazer', 9999),
+  g('1', '2026-12-01', 'alimentacao', 1000),
+  g('2', '2026-12-15', 'transporte', 500),
+  g('3', '2026-12-10', 'alimentacao', 2500),
+  g('4', '2026-11-30', 'lazer', 9999),
 ]
+
+describe('centavosParaTexto', () => {
+  it('volta ao formato do campo e ida e volta preserva o valor', () => {
+    expect(centavosParaTexto(1250)).toBe('12,50')
+    expect(centavosParaTexto(5)).toBe('0,05')
+    expect(parseValor(centavosParaTexto(123456))).toBe(123456)
+  })
+})
 
 describe('filtrarPorMes', () => {
   it('mantém só o mês pedido, do mais recente ao mais antigo', () => {
@@ -35,8 +43,8 @@ describe('filtrarPorMes', () => {
 describe('totaisPorCategoria', () => {
   it('soma por categoria, maior primeiro', () => {
     expect(totaisPorCategoria(filtrarPorMes(gastos, '2026-12'))).toEqual([
-      { categoria: 'Alimentação', totalCentavos: 3500 },
-      { categoria: 'Transporte', totalCentavos: 500 },
+      { categoriaId: 'alimentacao', totalCentavos: 3500 },
+      { categoriaId: 'transporte', totalCentavos: 500 },
     ])
   })
 })
