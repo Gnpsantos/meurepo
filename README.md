@@ -2,7 +2,7 @@
 
 Aplicativo web para registrar e acompanhar gastos pessoais.
 
-> **Status:** MVP. Já dá para cadastrar gastos, ver a lista por mês e o total por categoria, com os dados salvos no navegador.
+> **Status:** MVP. Já dá para cadastrar e editar gastos, ver a lista por mês e o total por categoria, e criar suas próprias categorias, com os dados salvos no navegador.
 
 ## Stack
 
@@ -50,18 +50,17 @@ Estas decisões foram tomadas sem confirmação e podem ser revistas:
 - **Sem biblioteca de UI** (CSS simples) e sem roteamento por enquanto.
 - **npm** como gerenciador de pacotes.
 
-- **Categorias fixas:** Alimentação, Transporte, Moradia, Saúde, Lazer, Educação, Outros.
-- **Valores guardados em centavos** (inteiros), para evitar erros de arredondamento. Chave no `localStorage`: `controle-gastos:gastos`.
+- **Categorias padrão:** Alimentação, Transporte, Moradia, Saúde, Lazer, Educação, Outros. Dá para criar, renomear e remover; "Outros" não pode ser removida e recebe os gastos de categorias removidas.
+- **Valores guardados em centavos** (inteiros), para evitar erros de arredondamento. Chaves no `localStorage`: `controle-gastos:gastos` e `controle-gastos:categorias`. Cada gasto guarda o id da categoria, então renomear não mexe nos gastos. Dados salvos pela primeira versão (que guardava o nome da categoria) são convertidos ao abrir o app.
 
 ## Funcionalidades
 
 - Cadastro de gastos (valor, data, categoria, descrição), com validação do valor (aceita `12,50` ou `1.234,56`)
-- Lista de gastos filtrada por mês, com opção de remover
+- Lista de gastos filtrada por mês, com opção de editar e remover
 - Total por categoria e total do mês
+- Categorias personalizadas (criar, renomear, remover)
 - Persistência no `localStorage`
 
 ## Próximos passos
 
-- Editar um gasto
-- Categorias personalizadas
 - Exportar e importar os dados

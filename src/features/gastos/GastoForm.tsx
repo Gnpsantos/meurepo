@@ -1,32 +1,42 @@
 import { useState, type FormEvent } from 'react'
-import { CATEGORIAS, type Categoria, type NovoGasto } from './types'
-import { dataISO, parseValor } from './utils'
+import type { Categoria, Gasto, NovoGasto } from './types'
+import { centavosParaTexto, dataISO, parseValor } from './utils'
 
 interface Props {
-  onAdicionar: (gasto: NovoGasto) => void
+  categorias: Categoria[]
+  /** Gasto em edição. Sem ele, o formulário cadastra um novo gasto. */
+  editando?: Gasto
+  onSalvar: (gasto: NovoGasto) => void
+  onCancelar?: () => void
 }
 
-export function GastoForm({ onAdicionar }: Props) {
-  const [valor, setValor] = useState('')
-  const [data, setData] = useState(dataISO())
-  const [categoria, setCategoria] = useState<Categoria>(CATEGORIAS[0])
-  const [descricao, setDescricao] = useState('')
+/** Use `key` com o id do gasto em edição para reiniciar os campos ao trocar de gasto. */
+export function GastoForm({ categorias, editando, onSalvar, onCancelar }: Props) {
+  const [valor, setValor] = useState(editando ? centavosParaTexto(editando.valorCentavos) : '')
+  const [data, setData] = useState(editando?.data ?? dataISO())
+  const [categoriaId, setCategoriaId] = useState(editando?.categoriaId ?? categorias[0]?.id ?? '')
+  const [descricao, setDescricao] = useState(editando?.descricao ?? '')
   const [erro, setErro] = useState<string | null>(null)
+
+  // Se a categoria escolhida foi removida, cai para a primeira disponível.
+  const categoriaValida = categorias.some((c) => c.id === categoriaId) ? categoriaId : (categorias[0]?.id ?? '')
 
   function enviar(e: FormEvent) {
     e.preventDefault()
     const valorCentavos = parseValor(valor)
     if (valorCentavos === null) return setErro('Informe um valor maior que zero, por exemplo 12,50.')
     if (!data) return setErro('Informe a data.')
-    onAdicionar({ valorCentavos, data, categoria, descricao: descricao.trim() })
-    setValor('')
-    setDescricao('')
+    onSalvar({ valorCentavos, data, categoriaId: categoriaValida, descricao: descricao.trim() })
+    if (!editando) {
+      setValor('')
+      setDescricao('')
+    }
     setErro(null)
   }
 
   return (
-    <form className="gasto-form" onSubmit={enviar} noValidate>
-      <h2>Novo gasto</h2>
+    <form className={`gasto-form${editando ? ' editando' : ''}`} onSubmit={enviar} noValidate>
+      <h2>{editando ? 'Editar gasto' : 'Novo gasto'}</h2>
       <label>
         Valor (R$)
         <input inputMode="decimal" placeholder="0,00" value={valor} onChange={(e) => setValor(e.target.value)} />
@@ -37,9 +47,11 @@ export function GastoForm({ onAdicionar }: Props) {
       </label>
       <label>
         Categoria
-        <select value={categoria} onChange={(e) => setCategoria(e.target.value as Categoria)}>
-          {CATEGORIAS.map((c) => (
-            <option key={c}>{c}</option>
+        <select value={categoriaValida} onChange={(e) => setCategoriaId(e.target.value)}>
+          {categorias.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.nome}
+            </option>
           ))}
         </select>
       </label>
@@ -52,7 +64,14 @@ export function GastoForm({ onAdicionar }: Props) {
           {erro}
         </p>
       )}
-      <button type="submit">Adicionar</button>
+      <div className="acoes">
+        <button type="submit">{editando ? 'Salvar alterações' : 'Adicionar'}</button>
+        {editando && onCancelar && (
+          <button type="button" className="secundario" onClick={onCancelar}>
+            Cancelar
+          </button>
+        )}
+      </div>
     </form>
   )
 }

@@ -13,7 +13,24 @@
 .gasto-lista th, .gasto-lista td { padding: .45rem .4rem; border-bottom: 1px solid #8883; }
 .gasto-lista th { font-size: .8rem; opacity: .7; text-align: left; }
 .num { text-align: right !important; font-variant-numeric: tabular-nums; }
-.remover { width: auto !important; background: none; color: #dc2626; border: none !important; cursor: pointer; font-size: .85rem; }
+.gastos-page button.link { width: auto; background: none; color: #2563eb; border: none; cursor: pointer; font-size: .85rem; padding: .2rem .35rem; }
+.gastos-page button.link.remover { color: #dc2626; }
+.gastos-page button.secundario { background: none; cursor: pointer; }
+.acoes-linha { white-space: nowrap; text-align: right; }
+.gasto-form .acoes { display: flex; gap: .5rem; }
+.gasto-form.editando { border-color: #2563eb; box-shadow: 0 0 0 2px #2563eb33; }
+.gasto-lista tr.em-edicao td { background: #2563eb14; }
+.categorias summary { cursor: pointer; list-style-position: inside; }
+.categorias summary h2 { display: inline; margin: 0; }
+.categorias details[open] summary { margin-bottom: .75rem; }
+.categorias ul { list-style: none; padding: 0; margin: 0 0 1rem; }
+.categorias li { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .35rem 0; border-bottom: 1px solid #8883; }
+.categorias li small { opacity: .6; }
+.categoria-edicao, .categoria-nova { display: grid; grid-template-columns: 1fr auto auto; gap: .5rem; align-items: end; width: 100%; }
+.categoria-nova { grid-template-columns: 1fr auto; }
+.categoria-edicao .erro, .categoria-nova .erro { grid-column: 1 / -1; }
+.gastos-page .categoria-edicao button, .gastos-page .categoria-nova button { width: auto; }
+.dica { font-size: .8rem; opacity: .7; margin: .75rem 0 0; }
 .vazio { opacity: .7; margin: 0; }
 .totais ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }
 .totais li { display: grid; grid-template-columns: 110px 1fr auto; gap: .6rem; align-items: center; }

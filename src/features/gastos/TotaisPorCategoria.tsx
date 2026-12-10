@@ -1,7 +1,8 @@
-import type { Gasto } from './types'
+import { nomeDaCategoria } from './categorias'
+import type { Categoria, Gasto } from './types'
 import { formatarBRL, totaisPorCategoria } from './utils'
 
-export function TotaisPorCategoria({ gastos }: { gastos: Gasto[] }) {
+export function TotaisPorCategoria({ gastos, categorias }: { gastos: Gasto[]; categorias: Categoria[] }) {
   const totais = totaisPorCategoria(gastos)
   const geral = totais.reduce((s, t) => s + t.totalCentavos, 0)
   return (
@@ -12,8 +13,8 @@ export function TotaisPorCategoria({ gastos }: { gastos: Gasto[] }) {
       ) : (
         <ul>
           {totais.map((t) => (
-            <li key={t.categoria}>
-              <span>{t.categoria}</span>
+            <li key={t.categoriaId}>
+              <span>{nomeDaCategoria(categorias, t.categoriaId)}</span>
               <span className="barra" style={{ width: `${(t.totalCentavos / geral) * 100}%` }} />
               <strong>{formatarBRL(t.totalCentavos)}</strong>
             </li>

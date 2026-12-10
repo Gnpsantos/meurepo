@@ -1,5 +1,5 @@
 import { formatarMoeda } from '../../utils/moeda'
-import type { Categoria, Gasto } from './types'
+import type { Gasto } from './types'
 
 export function formatarBRL(centavos: number): string {
   return formatarMoeda(centavos / 100)
@@ -30,6 +30,11 @@ export function dataISO(d = new Date()): string {
   return `${d.getFullYear()}-${m}-${dia}`
 }
 
+/** Centavos -> texto para o campo de valor, ex.: 1250 -> "12,50". */
+export function centavosParaTexto(centavos: number): string {
+  return (centavos / 100).toFixed(2).replace('.', ',')
+}
+
 export function formatarData(data: string): string {
   const [a, m, d] = data.split('-')
   return `${d}/${m}/${a}`
@@ -47,11 +52,11 @@ export function filtrarPorMes(gastos: Gasto[], mes: string): Gasto[] {
     .sort((a, b) => b.data.localeCompare(a.data))
 }
 
-export function totaisPorCategoria(gastos: Gasto[]): { categoria: Categoria; totalCentavos: number }[] {
-  const mapa = new Map<Categoria, number>()
-  for (const g of gastos) mapa.set(g.categoria, (mapa.get(g.categoria) ?? 0) + g.valorCentavos)
+export function totaisPorCategoria(gastos: Gasto[]): { categoriaId: string; totalCentavos: number }[] {
+  const mapa = new Map<string, number>()
+  for (const g of gastos) mapa.set(g.categoriaId, (mapa.get(g.categoriaId) ?? 0) + g.valorCentavos)
   return [...mapa.entries()]
-    .map(([categoria, totalCentavos]) => ({ categoria, totalCentavos }))
+    .map(([categoriaId, totalCentavos]) => ({ categoriaId, totalCentavos }))
     .sort((a, b) => b.totalCentavos - a.totalCentavos)
 }
 

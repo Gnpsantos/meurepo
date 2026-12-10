@@ -1,14 +1,20 @@
-export const CATEGORIAS = [
-  'Alimentação',
-  'Transporte',
-  'Moradia',
-  'Saúde',
-  'Lazer',
-  'Educação',
-  'Outros',
-] as const
+export interface Categoria {
+  id: string
+  nome: string
+}
 
-export type Categoria = (typeof CATEGORIAS)[number]
+/** Id da categoria que não pode ser removida e recebe os gastos de categorias removidas. */
+export const CATEGORIA_OUTROS = 'outros'
+
+export const CATEGORIAS_PADRAO: readonly Categoria[] = [
+  { id: 'alimentacao', nome: 'Alimentação' },
+  { id: 'transporte', nome: 'Transporte' },
+  { id: 'moradia', nome: 'Moradia' },
+  { id: 'saude', nome: 'Saúde' },
+  { id: 'lazer', nome: 'Lazer' },
+  { id: 'educacao', nome: 'Educação' },
+  { id: CATEGORIA_OUTROS, nome: 'Outros' },
+]
 
 export interface Gasto {
   id: string
@@ -16,7 +22,7 @@ export interface Gasto {
   valorCentavos: number
   /** Data no formato AAAA-MM-DD. */
   data: string
-  categoria: Categoria
+  categoriaId: string
   descricao: string
 }
 
