@@ -27,6 +27,12 @@ npm test          # roda os testes uma vez
 npm run lint      # roda o lint
 ```
 
+## Publicação
+
+A cada push no `main`, o workflow `.github/workflows/deploy.yml` roda lint, testes e build e publica a pasta `dist/` no GitHub Pages, em https://gnpsantos.github.io/meurepo/. Também dá para disparar manualmente na aba **Actions**.
+
+Os dados continuam salvos só no navegador de quem usa (localStorage), então cada aparelho tem seus próprios gastos.
+
 ## Estrutura
 
 ```
